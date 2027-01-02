@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: DeterminateSystems/determinate-nix-action@v3.26.0
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-${{ hashFiles('flake.lock') }}-${{ hashFiles('mix.lock', 'Cargo.lock') }}
