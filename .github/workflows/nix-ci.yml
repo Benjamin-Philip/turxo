@@ -27,7 +27,7 @@ jobs:
             deps
             _build
             target
-
+      - run: make nix-setup-ci
       - run: make nix-check
 
   formatted:

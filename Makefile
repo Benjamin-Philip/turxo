@@ -67,3 +67,11 @@ nix-formatted: flake.nix
 .PHONY: nix-devShell
 nix-devShell: flake.nix
 	nix develop --command echo test
+
+.PHONY: nix-setup-ci
+nix-setup-ci:
+	nix profile install nixpkgs#direnv nixpkgs#nix-direnv
+	mkdir -p ~/.config/direnv
+	echo 'source ~/.nix-profile/share/nix-direnv/direnvrc' >> ~/.config/direnv/direnvrc
+	direnv allow .
+	direnv export gha >> "$GITHUB_ENV"
