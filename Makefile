@@ -74,4 +74,4 @@ nix-setup-ci:
 	mkdir -p ~/.config/direnv
 	echo 'source ~/.nix-profile/share/nix-direnv/direnvrc' >> ~/.config/direnv/direnvrc
 	direnv allow .
-	direnv export gha >> "$GITHUB_ENV"
+	direnv export gha >> "$$GITHUB_ENV"
