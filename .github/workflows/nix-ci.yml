@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: nixbuild/nix-quick-install-action@v36
       - uses: nix-community/cache-nix-action@v7
         with:
           primary-key: nix-${{ hashFiles('flake.lock') }}-${{ hashFiles('mix.lock', 'Cargo.lock') }}
-          restore-prefixes-first-match: nix-${{ hashFiles('**/flake.lock') }}-
+          restore-prefixes-first-match: nix-${{ hashFiles('flake.lock') }}-
           restore-prefixes-all-matches: nix-
-          gc-max-store-size-linux: 2G
+          gc-max-store-size-linux: 5G
           paths: |
             deps
             _build
