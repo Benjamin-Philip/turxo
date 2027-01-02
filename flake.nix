@@ -32,13 +32,6 @@
           "rustfmt"
         ];
 
-        optionals =
-          with pkgs;
-          lib.optionals stdenv.isDarwin [
-            darwin.apple_sdk.frameworks.Security
-            darwin.apple_sdk.frameworks.SystemConfiguration
-          ];
-
         nixfmt = nixpkgs.legacyPackages.${system}.nixfmt;
 
         erlang = pkgs.beam.packagesWith pkgs.beam.interpreters.erlang_28;
@@ -47,8 +40,7 @@
           rustPkg
           nixfmt
           pkgs.git-cliff
-        ]
-        ++ optionals;
+        ];
 
       in
       {
